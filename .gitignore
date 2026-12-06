@@ -1,0 +1,4 @@
+pick_cube/.conda/
+pick_cube/__pycache__/
+*/__pycache__/
+*/.conda/
