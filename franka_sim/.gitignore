@@ -1,0 +1,6 @@
+# Runtime files from the login-node viewer and temporary proxy.
+*.log
+*.pid
+/proxy-logs/
+__pycache__/
+*.py[cod]

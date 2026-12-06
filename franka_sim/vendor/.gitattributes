@@ -1,0 +1,2 @@
+# Keep upstream Three.js formatting unchanged.
+three.module.js whitespace=-space-before-tab

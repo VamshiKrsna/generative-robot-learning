@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PickCube Policy Viewer · Panda Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./policy.css?v=orbit4">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html"><span class="brand-mark">P</span> PANDA<span class="brand-light">LAB</span></a>
+    <span class="topbar-label"><i class="live-dot"></i> PICKCUBE · LEARNED POLICY</span>
+    <a class="topbar-link" href="./index.html">MANUAL PREVIEW ↗</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">MANISKILL / FRANKA PANDA / STATE POLICY</p><h1>Watch your Franka act.</h1><p class="lede">ManiSkill runs the learned policy and cube physics on the login node. Your Three.js robot moves from the live simulator state.</p></div>
+      <span class="environment-pill">LIVE MANISKILL STATE <span>●</span> THREE.JS ROBOT</span>
+    </section>
+
+    <div class="layout">
+      <section class="viewer-card">
+        <div class="card-heading"><span>YOUR THREE.JS FRANKA</span><span id="frameLabel">WAITING FOR STATE</span></div>
+        <div class="frame-shell">
+          <div id="policyViewport" aria-label="Interactive Three.js Franka robot, cube and target"></div>
+          <div id="framePlaceholder">Connecting to the login-node simulation…</div>
+          <button id="resetViewButton" class="reset-view" type="button">Reset view</button>
+          <div id="scenePlacementHint" class="scene-placement-hint">Drag to rotate · scroll to zoom · right drag to pan · click inside the green square to place the target</div>
+          <div id="sceneCoordinates" class="scene-coordinates">TARGET X — · Y — · Z — m</div>
+        </div>
+        <div class="playbar"><button id="playButton" class="primary" type="button">▶ &nbsp; Run policy</button><button id="stepButton" type="button">Step once</button><button id="pauseButton" type="button">Pause</button><span id="runState">Connecting…</span></div>
+        <div class="stat-grid"><div><span>EPISODE STEP</span><strong id="stepStat">—</strong></div><div><span>GRASPED ONCE</span><strong id="graspStat">—</strong></div><div><span>CUBE → TARGET</span><strong id="distanceStat">—</strong></div><div><span>SUCCESS</span><strong id="successStat">—</strong></div></div>
+        <p class="viewer-note">This is your stylized Franka model driven by ManiSkill link poses. ManiSkill handles grasp physics and task success; the network uses state values.</p>
+      </section>
+
+      <aside class="controls">
+        <section class="control-card">
+          <div class="card-heading"><span>01 / POLICY & START</span></div>
+          <label for="checkpoint">Trained checkpoint</label><select id="checkpoint"></select>
+          <label for="seed">Episode seed</label><input id="seed" type="number" min="0" max="2147483647" step="1" value="42">
+          <div class="button-row"><button id="resetButton" class="primary" type="button">↺ &nbsp; Reset with this target</button><button id="seedGoalButton" type="button">Use seed's goal</button></div>
+          <p class="hint">The retained 200-demo behaviour cloning model succeeded in 2 of 100 evaluation episodes. Try different seeds and targets to inspect its behaviour.</p>
+        </section>
+
+        <section class="control-card">
+          <div class="card-heading"><span>02 / PLACE TARGET</span><span>WORLD COORDINATES · M</span></div>
+          <p class="map-help">Click inside the green square in the 3D scene to set X and Y. Drag the green target up or down to set Z. You can also enter exact coordinates here.</p>
+          <div class="coord-row"><label>X <input id="goalX" type="number" min="-0.25" max="0.25" step="0.005"></label><label>Y <input id="goalY" type="number" min="-0.25" max="0.25" step="0.005"></label><label>Z <input id="goalZ" type="number" min="0.02" max="0.45" step="0.005"></label></div>
+          <div class="height-row"><label for="goalHeight">Target height</label><input id="goalHeight" type="range" min="0.02" max="0.45" step="0.005" value="0.10"><output id="goalHeightValue">0.100 m</output></div>
+          <button id="applyGoalButton" class="primary wide" type="button">Move target to these coordinates</button>
+          <p id="rangeWarning" class="range-warning" hidden>Outside the goal range in the demonstrations. The policy may behave unpredictably here; this viewer does not verify reachability.</p>
+          <p class="hint">Changing the target moves the green marker and updates the policy's state immediately. It does not retrain the model.</p>
+        </section>
+
+      </aside>
+    </div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script type="module" src="./policy.js?v=orbit4"></script>
+</body>
+</html>
