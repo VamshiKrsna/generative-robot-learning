@@ -1,0 +1,14 @@
+{
+  "environment": "PickCube-v1",
+  "observation_mode": "state",
+  "control_mode": "pd_ee_delta_pos",
+  "simulation_backend": "physx_cpu",
+  "evaluation_horizon": 120,
+  "num_demos": 200,
+  "seed": 44,
+  "split_seed": 42,
+  "epochs": 100,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "source_trajectory": "data/demos/PickCube-v1/motionplanning/trajectory.state.pd_ee_delta_pos.physx_cpu.h5"
+}

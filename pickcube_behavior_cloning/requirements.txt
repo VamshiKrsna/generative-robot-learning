@@ -1,0 +1,9 @@
+# Versions tested with Python 3.11. Install a PyTorch build suitable for your GPU.
+torch==2.2.2
+mani_skill==3.0.1
+gymnasium==1.4.0
+numpy==1.26.4
+h5py==3.16.0
+matplotlib==3.11.2
+imageio==2.38.2
+imageio-ffmpeg==0.8.2

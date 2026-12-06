@@ -1,0 +1,18 @@
+{
+  "policy": "Behavior Cloning",
+  "run_id": "demos_200_seed_44",
+  "training_episodes": 200,
+  "training_state_action_pairs": 15574,
+  "validation_episodes": 200,
+  "training_epochs_configured": 100,
+  "best_checkpoint_epoch": 70,
+  "best_validation_action_mse": 0.0007303622041945346,
+  "observation_dimensions": 42,
+  "action_dimensions": 4,
+  "evaluation_episodes": 100,
+  "evaluation_seed_start": 100000,
+  "evaluation_successes": 2,
+  "evaluation_success_rate": 0.02,
+  "source_trajectory_sha256": "c6beec10476c6c252021184f5b74cbb2353bd748bd9bcd80ff65759b0af58601",
+  "checkpoint_in_git": false
+}

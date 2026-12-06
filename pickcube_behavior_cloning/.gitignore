@@ -1,0 +1,16 @@
+# Downloaded or replayed demonstrations and local model artifacts.
+/data/
+/outputs/
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.mp4
+
+# Local environments, Python caches, and Slurm logs.
+/.conda/
+/.venv/
+__pycache__/
+*.py[cod]
+*.log
+slurm-*.out
